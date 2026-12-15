@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-tsuchifumi-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiTsuchifumi",
+  "ontologySha256": "53ac47326c33b9de53deff01ee9c97b145ef3b56b1eebb5b6db88b03c5413e79",
+  "ontologyMetadataSha256": "8a28a1b4e2dd70af63d95f6668257aaecfff12c51542fbf4a48f6b42d70d5d05",
+  "sdkTreeSha256": "a344c08357b0a4e3de609e73fa71825c218d4fb259ef8593822acd1264a9a9cf",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "bc7f2ad9e005b85510381f5dd530b0fca71d69fd13e4c1f1122ab3861e73cd8f"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "dc036dceaa30f7d5149156979e1921f13b01cf35d94d0277b13d7e6c2566b96c"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "47427dfed607897a60a6ab1f19a618008caeabc5d870e440eba5b4978d0cff0a"
+    },
+    {
+      "path": "sdk/ontology/actions/logEmfObservation.ts",
+      "sha256": "de06b78d104cc5628053943113e3216319aace7c4e137c8cb18314b15fe8fcd8"
+    },
+    {
+      "path": "sdk/ontology/actions/recomputeRegionalBaseline.ts",
+      "sha256": "e51d6d89ff4d238db201c12559ff0fce83cf52e5e8d5853854c3813d983b6628"
+    },
+    {
+      "path": "sdk/ontology/actions/registerPublicSpaceRelief.ts",
+      "sha256": "84fa7c67a91b7c6b21775edbbbc19f0d78905c827b5ba19769efc268b590fd2f"
+    },
+    {
+      "path": "sdk/ontology/actions/reviewRiskHypothesis.ts",
+      "sha256": "227390af4310c415d6b5f4ceb3de22f73a78038dae86e975cc136bf36078f9a9"
+    },
+    {
+      "path": "sdk/ontology/actions/runSystemDynamicsSimulation.ts",
+      "sha256": "4c9f3963bddc2a6f1c4aea369e073a5c982076b6265467827ac90ddde1d8b963"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "35098e7a2beac80a50e51bc82de93007f85b29311ba4b4135f0ccc1d53c56241"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "ed371ac0e4d237cdba30bb9361c5ad084bafbfaa7f55b27230dfad1ce88c79ee"
+    },
+    {
+      "path": "sdk/ontology/objects/EarthingAccessSite.ts",
+      "sha256": "258f41045597dd2372fcb24183b63d855c27cc9d6c1b0431698ee8f14888695e"
+    },
+    {
+      "path": "sdk/ontology/objects/EmfExposureObservation.ts",
+      "sha256": "082fa0a335d4495f9d78cc6ae8cb0b2236cd078938b0375ad779bd8c300d1657"
+    },
+    {
+      "path": "sdk/ontology/objects/PublicSpaceReliefRecord.ts",
+      "sha256": "bfae8eb2095d7d9e106bf799204e21f1417eaadf6004c480b12afd851c7c5934"
+    },
+    {
+      "path": "sdk/ontology/objects/RegionalBaseline.ts",
+      "sha256": "7ef49f2daa1259c347fb8e9eecc6d19da6a46d73c95c490f8a27aee74304179f"
+    },
+    {
+      "path": "sdk/ontology/objects/RiskHypothesis.ts",
+      "sha256": "4c366a8c2a37687e9a7d6a3d08f93676bec03d5660b7313b114cb39e83958fca"
+    },
+    {
+      "path": "sdk/ontology/objects/SystemDynamicsModel.ts",
+      "sha256": "15a9f1a90e2adc2b516de82e00575ec9d1b69ae00c0a3b673ab07710ade5caef"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

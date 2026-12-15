@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-tsuchifumi
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.tsuchifumiearthingobservatory.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-tsuchifumi")
+  (:iri-base "https://itonami.cloud/ns/tsuchifumi-earthing-observatory#")
+
+  (class :tsuchifumi-earthing-observatory/EarthingAccessSite
+    (:extends [:kotoba/Resource])
+    (:implements [:tsuchifumi-earthing-observatory/DomainGovernedArtifact])
+    (:primary-key :tsuchifumi-earthing-observatory/siteId)
+    (:required [:tsuchifumi-earthing-observatory/siteId :tsuchifumi-earthing-observatory/siteName :tsuchifumi-earthing-observatory/latitude :tsuchifumi-earthing-observatory/longitude :tsuchifumi-earthing-observatory/isPubliclyAccessible :tsuchifumi-earthing-observatory/lastVerified :tsuchifumi-earthing-observatory/modelId])
+    (:invariant "Every site must have verified geographic coordinates and a public-accessibility classification before appearing in the observation ledger.")
+    (:meaning "Physical locus of earthing access monitoring"))
+
+  (class :tsuchifumi-earthing-observatory/EmfExposureObservation
+    (:extends [:kotoba/Resource])
+    (:implements [:tsuchifumi-earthing-observatory/DomainGovernedArtifact])
+    (:primary-key :tsuchifumi-earthing-observatory/observationId)
+    (:required [:tsuchifumi-earthing-observatory/observationId :tsuchifumi-earthing-observatory/measuredFieldStrength :tsuchifumi-earthing-observatory/measurementBand :tsuchifumi-earthing-observatory/observationTimestamp :tsuchifumi-earthing-observatory/isWithinBaseline :tsuchifumi-earthing-observatory/instrumentModel :tsuchifumi-earthing-observatory/siteId :tsuchifumi-earthing-observatory/hypothesisId])
+    (:invariant "No observation may be recorded as a diagnosis; all readings are treated as testable hypotheses against the regional baseline.")
+    (:meaning "Hypothesis-grade measurement record"))
+
+  (class :tsuchifumi-earthing-observatory/RegionalBaseline
+    (:extends [:kotoba/Resource])
+    (:implements [:tsuchifumi-earthing-observatory/DomainGovernedArtifact])
+    (:primary-key :tsuchifumi-earthing-observatory/baselineId)
+    (:required [:tsuchifumi-earthing-observatory/baselineId :tsuchifumi-earthing-observatory/regionCode :tsuchifumi-earthing-observatory/meanFieldStrength :tsuchifumi-earthing-observatory/stdDeviation :tsuchifumi-earthing-observatory/sampleCount :tsuchifumi-earthing-observatory/asOfTimestamp :tsuchifumi-earthing-observatory/observationId])
+    (:invariant "Baselines are computed from aggregate regional data only and must never be used to make individual health claims.")
+    (:meaning "Aggregate statistical context"))
+
+  (class :tsuchifumi-earthing-observatory/SystemDynamicsModel
+    (:extends [:kotoba/Resource])
+    (:implements [:tsuchifumi-earthing-observatory/DomainGovernedArtifact])
+    (:primary-key :tsuchifumi-earthing-observatory/modelId)
+    (:required [:tsuchifumi-earthing-observatory/modelId :tsuchifumi-earthing-observatory/modelName :tsuchifumi-earthing-observatory/feedbackLoopCount :tsuchifumi-earthing-observatory/isCalibrated :tsuchifumi-earthing-observatory/lastSimulationRun :tsuchifumi-earthing-observatory/simulationHorizonDays])
+    (:invariant "Models must be calibrated against observed data before simulation results are considered actionable.")
+    (:meaning "Feedback-loop representation of earthing access dynamics"))
+
+  (class :tsuchifumi-earthing-observatory/RiskHypothesis
+    (:extends [:kotoba/Resource])
+    (:implements [:tsuchifumi-earthing-observatory/DomainGovernedArtifact])
+    (:primary-key :tsuchifumi-earthing-observatory/hypothesisId)
+    (:required [:tsuchifumi-earthing-observatory/hypothesisId :tsuchifumi-earthing-observatory/hypothesisStatement :tsuchifumi-earthing-observatory/evidenceLevel :tsuchifumi-earthing-observatory/isFalsifiable :tsuchifumi-earthing-observatory/proposedTest :tsuchifumi-earthing-observatory/reviewTimestamp])
+    (:invariant "Every hypothesis must be falsifiable with available data and must never be presented as a product recommendation.")
+    (:meaning "Testable proposition for contested health claims"))
+
+  (class :tsuchifumi-earthing-observatory/PublicSpaceReliefRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:tsuchifumi-earthing-observatory/DomainGovernedArtifact])
+    (:primary-key :tsuchifumi-earthing-observatory/reliefRecordId)
+    (:required [:tsuchifumi-earthing-observatory/reliefRecordId :tsuchifumi-earthing-observatory/interventionType :tsuchifumi-earthing-observatory/participantCount :tsuchifumi-earthing-observatory/durationMinutes :tsuchifumi-earthing-observatory/isLowRisk :tsuchifumi-earthing-observatory/recordTimestamp :tsuchifumi-earthing-observatory/siteId])
+    (:invariant "Only low-risk interventions using aggregate participant counts may be recorded; no individual-level data is permitted.")
+    (:meaning "Aggregate intervention outcome record"))
+
+  (relation :tsuchifumi-earthing-observatory/siteObservations
+    (:from :tsuchifumi-earthing-observatory/EarthingAccessSite)
+    (:to :tsuchifumi-earthing-observatory/EmfExposureObservation)
+    (:foreign-key :tsuchifumi-earthing-observatory/siteId))
+
+  (relation :tsuchifumi-earthing-observatory/observationBaselineContext
+    (:from :tsuchifumi-earthing-observatory/EmfExposureObservation)
+    (:to :tsuchifumi-earthing-observatory/RegionalBaseline)
+    (:foreign-key :tsuchifumi-earthing-observatory/observationId))
+
+  (relation :tsuchifumi-earthing-observatory/modelSiteContext
+    (:from :tsuchifumi-earthing-observatory/SystemDynamicsModel)
+    (:to :tsuchifumi-earthing-observatory/EarthingAccessSite)
+    (:foreign-key :tsuchifumi-earthing-observatory/modelId))
+
+  (relation :tsuchifumi-earthing-observatory/hypothesisObservationEvidence
+    (:from :tsuchifumi-earthing-observatory/RiskHypothesis)
+    (:to :tsuchifumi-earthing-observatory/EmfExposureObservation)
+    (:foreign-key :tsuchifumi-earthing-observatory/hypothesisId))
+
+  (relation :tsuchifumi-earthing-observatory/reliefSiteRecord
+    (:from :tsuchifumi-earthing-observatory/EarthingAccessSite)
+    (:to :tsuchifumi-earthing-observatory/PublicSpaceReliefRecord)
+    (:foreign-key :tsuchifumi-earthing-observatory/siteId))
+
+  (action :tsuchifumi-earthing-observatory/log-emf-observation
+    (:target :tsuchifumi-earthing-observatory/EmfExposureObservation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a new ambient EMF exposure measurement at a monitored site, tagged as a hypothesis-grade observation."))
+
+  (action :tsuchifumi-earthing-observatory/recompute-regional-baseline
+    (:target :tsuchifumi-earthing-observatory/RegionalBaseline)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Recalculate the aggregate statistical baseline for a region from the latest observation ledger."))
+
+  (action :tsuchifumi-earthing-observatory/run-system-dynamics-simulation
+    (:target :tsuchifumi-earthing-observatory/SystemDynamicsModel)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Execute a simulation run of the system dynamics model over the configured time horizon."))
+
+  (action :tsuchifumi-earthing-observatory/review-risk-hypothesis
+    (:target :tsuchifumi-earthing-observatory/RiskHypothesis)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Update the evidence level and review timestamp for a contested health claim hypothesis."))
+
+  (action :tsuchifumi-earthing-observatory/register-public-space-relief
+    (:target :tsuchifumi-earthing-observatory/PublicSpaceReliefRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log an aggregate record of a low-risk public-space relief intervention at a monitored site."))
+
+)
