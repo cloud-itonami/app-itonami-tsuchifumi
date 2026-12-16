@@ -17,25 +17,33 @@ import type {
 
 export namespace PublicSpaceReliefRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'durationMinutes'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'interventionType'
-    | 'isLowRisk'
-    | 'participantCount'
-    | 'recordTimestamp'
-    | 'reliefRecordId'
-    | 'siteId'
+    | 'isVerified'
+    | 'ontologyVerificationState'
+    | 'provisionedAt'
+    | 'reliefId'
+    | 'reliefType'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly reliefRecords: $SingleLinkAccessor<EarthingAccessSite>;
+    readonly site: $SingleLinkAccessor<EarthingAccessSite>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,6 +65,12 @@ export namespace PublicSpaceReliefRecord {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -69,39 +83,39 @@ export namespace PublicSpaceReliefRecord {
     /**
      *   property status: active
      *
-     *   display name: 'InterventionType'
+     *   display name: 'IsVerified'
      */
-    readonly interventionType: $PropType['string'] | undefined;
+    readonly isVerified: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsLowRisk'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isLowRisk: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ParticipantCount'
+     *   display name: 'ProvisionedAt'
      */
-    readonly participantCount: $PropType['integer'] | undefined;
+    readonly provisionedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordTimestamp'
+     *   display name: 'ReliefId'
      */
-    readonly recordTimestamp: $PropType['timestamp'] | undefined;
+    readonly reliefId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReliefRecordId'
+     *   display name: 'ReliefType'
      */
-    readonly reliefRecordId: $PropType['string'];
+    readonly reliefType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly siteId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -135,16 +149,16 @@ export interface PublicSpaceReliefRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'PublicSpaceReliefRecord';
-  primaryKeyApiName: 'reliefRecordId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: PublicSpaceReliefRecord.ObjectSet;
     props: PublicSpaceReliefRecord.Props;
     linksType: PublicSpaceReliefRecord.Links;
     strictProps: PublicSpaceReliefRecord.StrictProps;
-    requiredProps: 'reliefRecordId';
+    requiredProps: 'entityId';
     apiName: 'PublicSpaceReliefRecord';
-    description: 'An aggregate record documenting low-risk public-space relief interventions and their outcomes, using only aggregate regional data.';
+    description: 'A record of low-risk public-space relief provisioned to reduce cumulative exposure burden.';
     displayName: 'Public Space Relief Record';
     icon: {
       type: 'blueprint';
@@ -153,18 +167,24 @@ export interface PublicSpaceReliefRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      reliefRecords: $ObjectMetadata.Link<EarthingAccessSite, false>;
+      site: $ObjectMetadata.Link<EarthingAccessSite, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'reliefRecordId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,6 +206,12 @@ export interface PublicSpaceReliefRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -198,39 +224,39 @@ export interface PublicSpaceReliefRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InterventionType'
+       *   display name: 'IsVerified'
        */
-      interventionType: $PropertyDef<'string', 'nullable', 'single'>;
+      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsLowRisk'
+       *   display name: 'OntologyVerificationState'
        */
-      isLowRisk: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ParticipantCount'
+       *   display name: 'ProvisionedAt'
        */
-      participantCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      provisionedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordTimestamp'
+       *   display name: 'ReliefId'
        */
-      recordTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      reliefId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReliefRecordId'
+       *   display name: 'ReliefType'
        */
-      reliefRecordId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      reliefType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteId'
+       *   display name: 'RepositoryAnchorId'
        */
-      siteId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,7 +272,7 @@ export interface PublicSpaceReliefRecord extends $ObjectTypeDefinition {
     };
     rid: 'ri.PublicSpaceReliefRecord';
     status: 'ACTIVE';
-    titleProperty: 'reliefRecordId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +282,7 @@ export const PublicSpaceReliefRecord = {
   type: 'object',
   apiName: 'PublicSpaceReliefRecord',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'reliefRecordId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.PublicSpaceReliefRecord',

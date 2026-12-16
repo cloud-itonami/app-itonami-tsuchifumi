@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerPublicSpaceRelief {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -29,6 +35,12 @@ export namespace registerPublicSpaceRelief {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -41,38 +53,38 @@ export namespace registerPublicSpaceRelief {
       nullable: false;
       type: 'string';
     };
-    interventionType: {
-      displayName: 'InterventionType';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    isLowRisk: {
-      displayName: 'IsLowRisk';
+    isVerified: {
+      displayName: 'IsVerified';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    participantCount: {
-      displayName: 'ParticipantCount';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
     };
-    recordTimestamp: {
-      displayName: 'RecordTimestamp';
+    provisionedAt: {
+      displayName: 'ProvisionedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    reliefRecordId: {
-      displayName: 'ReliefRecordId';
+    reliefId: {
+      displayName: 'ReliefId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    siteId: {
-      displayName: 'SiteId';
+    reliefType: {
+      displayName: 'ReliefType';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -92,30 +104,34 @@ export namespace registerPublicSpaceRelief {
   };
 
   /**
-   * Log an aggregate record of a low-risk public-space relief intervention at a monitored site.
+   * Record a low-risk public-space relief provision linked to an earthing access site.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly durationMinutes: ActionParam.PrimitiveType<'integer'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly interventionType: ActionParam.PrimitiveType<'string'>;
+    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly isLowRisk?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly participantCount: ActionParam.PrimitiveType<'integer'>;
+    readonly provisionedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly recordTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly reliefId: ActionParam.PrimitiveType<'string'>;
 
-    readonly reliefRecordId: ActionParam.PrimitiveType<'string'>;
+    readonly reliefType: ActionParam.PrimitiveType<'string'>;
 
-    readonly siteId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace registerPublicSpaceRelief {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Log an aggregate record of a low-risk public-space relief intervention at a monitored site.
+     * Record a low-risk public-space relief provision linked to an earthing access site.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerPublicSpaceRelief.Params,
@@ -140,30 +156,32 @@ export namespace registerPublicSpaceRelief {
 }
 
 /**
- * Log an aggregate record of a low-risk public-space relief intervention at a monitored site.
+ * Record a low-risk public-space relief provision linked to an earthing access site.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"integer">} durationMinutes
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} interventionType
- * @param {ActionParam.PrimitiveType<"boolean">} [isLowRisk]
- * @param {ActionParam.PrimitiveType<"integer">} participantCount
- * @param {ActionParam.PrimitiveType<"timestamp">} [recordTimestamp]
- * @param {ActionParam.PrimitiveType<"string">} reliefRecordId
- * @param {ActionParam.PrimitiveType<"string">} [siteId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [provisionedAt]
+ * @param {ActionParam.PrimitiveType<"string">} reliefId
+ * @param {ActionParam.PrimitiveType<"string">} reliefType
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerPublicSpaceRelief extends ActionDefinition<registerPublicSpaceRelief.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerPublicSpaceRelief';
-    description: 'Log an aggregate record of a low-risk public-space relief intervention at a monitored site.';
+    description: 'Record a low-risk public-space relief provision linked to an earthing access site.';
     displayName: 'Register Public Space Relief';
     modifiedEntities: {
       PublicSpaceReliefRecord: {

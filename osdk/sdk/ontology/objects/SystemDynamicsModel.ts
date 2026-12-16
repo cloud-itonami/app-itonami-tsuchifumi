@@ -17,24 +17,33 @@ import type {
 
 export namespace SystemDynamicsModel {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'feedbackLoopCount'
     | 'governanceStatus'
-    | 'isCalibrated'
-    | 'lastSimulationRun'
+    | 'lastRunAt'
     | 'modelId'
-    | 'modelName'
+    | 'modelVersion'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'simulationHorizonDays'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly site: EarthingAccessSite.ObjectSet;
+    readonly simulatedSites: EarthingAccessSite.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -47,6 +56,12 @@ export namespace SystemDynamicsModel {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -68,27 +83,33 @@ export namespace SystemDynamicsModel {
     /**
      *   property status: active
      *
-     *   display name: 'IsCalibrated'
+     *   display name: 'LastRunAt'
      */
-    readonly isCalibrated: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'LastSimulationRun'
-     */
-    readonly lastSimulationRun: $PropType['timestamp'] | undefined;
+    readonly lastRunAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ModelId'
      */
-    readonly modelId: $PropType['string'];
+    readonly modelId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ModelName'
+     *   display name: 'ModelVersion'
      */
-    readonly modelName: $PropType['string'] | undefined;
+    readonly modelVersion: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +149,16 @@ export interface SystemDynamicsModel extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SystemDynamicsModel';
-  primaryKeyApiName: 'modelId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SystemDynamicsModel.ObjectSet;
     props: SystemDynamicsModel.Props;
     linksType: SystemDynamicsModel.Links;
     strictProps: SystemDynamicsModel.StrictProps;
-    requiredProps: 'modelId';
+    requiredProps: 'entityId';
     apiName: 'SystemDynamicsModel';
-    description: 'A system-dynamics model representing feedback loops and stock-flow relationships relevant to earthing access, public-space usage, and institutional policy.';
+    description: 'A system-dynamics simulation model capturing feedback loops and emergent behavior in the earthing-access domain.';
     displayName: 'System Dynamics Model';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,24 @@ export interface SystemDynamicsModel extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      site: $ObjectMetadata.Link<EarthingAccessSite, true>;
+      simulatedSites: $ObjectMetadata.Link<EarthingAccessSite, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'modelId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,6 +197,12 @@ export interface SystemDynamicsModel extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,27 +224,33 @@ export interface SystemDynamicsModel extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCalibrated'
+       *   display name: 'LastRunAt'
        */
-      isCalibrated: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'LastSimulationRun'
-       */
-      lastSimulationRun: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastRunAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ModelId'
        */
-      modelId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      modelId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ModelName'
+       *   display name: 'ModelVersion'
        */
-      modelName: $PropertyDef<'string', 'nullable', 'single'>;
+      modelVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +272,7 @@ export interface SystemDynamicsModel extends $ObjectTypeDefinition {
     };
     rid: 'ri.SystemDynamicsModel';
     status: 'ACTIVE';
-    titleProperty: 'modelId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +282,7 @@ export const SystemDynamicsModel = {
   type: 'object',
   apiName: 'SystemDynamicsModel',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'modelId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SystemDynamicsModel',

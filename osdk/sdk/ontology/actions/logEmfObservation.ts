@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace logEmfObservation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -23,8 +29,20 @@ export namespace logEmfObservation {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    frequencyBand: {
+      displayName: 'FrequencyBand';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -35,20 +53,8 @@ export namespace logEmfObservation {
       nullable: false;
       type: 'string';
     };
-    hypothesisId: {
-      displayName: 'HypothesisId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    instrumentModel: {
-      displayName: 'InstrumentModel';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    isWithinBaseline: {
-      displayName: 'IsWithinBaseline';
+    isCalibrated: {
+      displayName: 'IsCalibrated';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
@@ -59,10 +65,10 @@ export namespace logEmfObservation {
       nullable: false;
       type: 'double';
     };
-    measurementBand: {
-      displayName: 'MeasurementBand';
+    measurementMethod: {
+      displayName: 'MeasurementMethod';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     observationId: {
@@ -71,14 +77,20 @@ export namespace logEmfObservation {
       nullable: false;
       type: 'string';
     };
-    observationTimestamp: {
-      displayName: 'ObservationTimestamp';
+    observedAt: {
+      displayName: 'ObservedAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
     };
-    siteId: {
-      displayName: 'SiteId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -98,32 +110,36 @@ export namespace logEmfObservation {
   };
 
   /**
-   * Record a new ambient EMF exposure measurement at a monitored site, tagged as a hypothesis-grade observation.
+   * Append a new ambient EMF exposure measurement to the observation ledger for a given site.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
+
+    readonly frequencyBand: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hypothesisId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly instrumentModel?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly isWithinBaseline?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isCalibrated?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly measuredFieldStrength: ActionParam.PrimitiveType<'double'>;
 
-    readonly measurementBand: ActionParam.PrimitiveType<'string'>;
+    readonly measurementMethod?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly observationId: ActionParam.PrimitiveType<'string'>;
 
-    readonly observationTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly observedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly siteId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,7 +149,7 @@ export namespace logEmfObservation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record a new ambient EMF exposure measurement at a monitored site, tagged as a hypothesis-grade observation.
+     * Append a new ambient EMF exposure measurement to the observation ledger for a given site.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: logEmfObservation.Params,
@@ -148,31 +164,33 @@ export namespace logEmfObservation {
 }
 
 /**
- * Record a new ambient EMF exposure measurement at a monitored site, tagged as a hypothesis-grade observation.
+ * Append a new ambient EMF exposure measurement to the observation ledger for a given site.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} frequencyBand
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [hypothesisId]
- * @param {ActionParam.PrimitiveType<"string">} [instrumentModel]
- * @param {ActionParam.PrimitiveType<"boolean">} [isWithinBaseline]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isCalibrated]
  * @param {ActionParam.PrimitiveType<"double">} measuredFieldStrength
- * @param {ActionParam.PrimitiveType<"string">} measurementBand
+ * @param {ActionParam.PrimitiveType<"string">} [measurementMethod]
  * @param {ActionParam.PrimitiveType<"string">} observationId
- * @param {ActionParam.PrimitiveType<"timestamp">} observationTimestamp
- * @param {ActionParam.PrimitiveType<"string">} [siteId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [observedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface logEmfObservation extends ActionDefinition<logEmfObservation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'logEmfObservation';
-    description: 'Record a new ambient EMF exposure measurement at a monitored site, tagged as a hypothesis-grade observation.';
+    description: 'Append a new ambient EMF exposure measurement to the observation ledger for a given site.';
     displayName: 'Log EMF Observation';
     modifiedEntities: {
       EmfExposureObservation: {

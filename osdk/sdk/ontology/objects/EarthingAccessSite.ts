@@ -2,8 +2,10 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { EmfExposureObservation } from './EmfExposureObservation.js';
-import type { SystemDynamicsModel } from './SystemDynamicsModel.js';
 import type { PublicSpaceReliefRecord } from './PublicSpaceReliefRecord.js';
+import type { SystemDynamicsModel } from './SystemDynamicsModel.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,27 +21,44 @@ import type {
 
 export namespace EarthingAccessSite {
   export type PropertyKeys =
+    | 'accessTier'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPubliclyAccessible'
-    | 'lastVerified'
+    | 'isOperational'
     | 'latitude'
     | 'longitude'
-    | 'modelId'
-    | 'siteId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'siteCode'
     | 'siteName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly models: $SingleLinkAccessor<SystemDynamicsModel>;
-    readonly site: EmfExposureObservation.ObjectSet;
-    readonly siteViaReliefSiteRecord: PublicSpaceReliefRecord.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly model: $SingleLinkAccessor<SystemDynamicsModel>;
+    readonly observations: EmfExposureObservation.ObjectSet;
+    readonly reliefRecords: PublicSpaceReliefRecord.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AccessTier'
+     */
+    readonly accessTier: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,6 +74,12 @@ export namespace EarthingAccessSite {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -67,15 +92,9 @@ export namespace EarthingAccessSite {
     /**
      *   property status: active
      *
-     *   display name: 'IsPubliclyAccessible'
+     *   display name: 'IsOperational'
      */
-    readonly isPubliclyAccessible: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'LastVerified'
-     */
-    readonly lastVerified: $PropType['timestamp'] | undefined;
+    readonly isOperational: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -91,15 +110,21 @@ export namespace EarthingAccessSite {
     /**
      *   property status: active
      *
-     *   display name: 'ModelId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly modelId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly siteId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SiteCode'
+     */
+    readonly siteCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,16 +164,16 @@ export interface EarthingAccessSite extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'EarthingAccessSite';
-  primaryKeyApiName: 'siteId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: EarthingAccessSite.ObjectSet;
     props: EarthingAccessSite.Props;
     linksType: EarthingAccessSite.Links;
     strictProps: EarthingAccessSite.StrictProps;
-    requiredProps: 'siteId';
+    requiredProps: 'entityId';
     apiName: 'EarthingAccessSite';
-    description: 'A physical location where earthing (ground connection) access is available or monitored, such as a park, beach, or institutional campus.';
+    description: 'A physical location where institutional earthing access is available or provisioned.';
     displayName: 'Earthing Access Site';
     icon: {
       type: 'blueprint';
@@ -157,20 +182,34 @@ export interface EarthingAccessSite extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      models: $ObjectMetadata.Link<SystemDynamicsModel, false>;
-      site: $ObjectMetadata.Link<EmfExposureObservation, true>;
-      siteViaReliefSiteRecord: $ObjectMetadata.Link<PublicSpaceReliefRecord, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      model: $ObjectMetadata.Link<SystemDynamicsModel, false>;
+      observations: $ObjectMetadata.Link<EmfExposureObservation, true>;
+      reliefRecords: $ObjectMetadata.Link<PublicSpaceReliefRecord, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'siteId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AccessTier'
+       */
+      accessTier: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,6 +225,12 @@ export interface EarthingAccessSite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -198,15 +243,9 @@ export interface EarthingAccessSite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPubliclyAccessible'
+       *   display name: 'IsOperational'
        */
-      isPubliclyAccessible: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'LastVerified'
-       */
-      lastVerified: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,15 +261,21 @@ export interface EarthingAccessSite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ModelId'
+       *   display name: 'OntologyVerificationState'
        */
-      modelId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteId'
+       *   display name: 'RepositoryAnchorId'
        */
-      siteId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SiteCode'
+       */
+      siteCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -252,7 +297,7 @@ export interface EarthingAccessSite extends $ObjectTypeDefinition {
     };
     rid: 'ri.EarthingAccessSite';
     status: 'ACTIVE';
-    titleProperty: 'siteId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -262,7 +307,7 @@ export const EarthingAccessSite = {
   type: 'object',
   apiName: 'EarthingAccessSite',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'siteId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.EarthingAccessSite',

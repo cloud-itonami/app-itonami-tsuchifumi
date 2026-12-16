@@ -17,37 +17,45 @@ import type {
 
 export namespace RegionalBaseline {
   export type PropertyKeys =
-    | 'asOfTimestamp'
-    | 'baselineId'
+    | 'baselineFieldStrength'
+    | 'canonicalTargetId'
+    | 'computedAt'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'meanFieldStrength'
-    | 'observationId'
+    | 'ontologyVerificationState'
     | 'regionCode'
+    | 'regionName'
+    | 'repositoryAnchorId'
     | 'sampleCount'
-    | 'stdDeviation'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly observations: $SingleLinkAccessor<EmfExposureObservation>;
+    readonly baseline: $SingleLinkAccessor<EmfExposureObservation>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AsOfTimestamp'
+     *   display name: 'BaselineFieldStrength'
      */
-    readonly asOfTimestamp: $PropType['timestamp'] | undefined;
+    readonly baselineFieldStrength: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BaselineId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly baselineId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ComputedAt'
+     */
+    readonly computedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -63,6 +71,12 @@ export namespace RegionalBaseline {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -75,15 +89,9 @@ export namespace RegionalBaseline {
     /**
      *   property status: active
      *
-     *   display name: 'MeanFieldStrength'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly meanFieldStrength: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ObservationId'
-     */
-    readonly observationId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -93,15 +101,21 @@ export namespace RegionalBaseline {
     /**
      *   property status: active
      *
-     *   display name: 'SampleCount'
+     *   display name: 'RegionName'
      */
-    readonly sampleCount: $PropType['integer'] | undefined;
+    readonly regionName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StdDeviation'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly stdDeviation: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SampleCount'
+     */
+    readonly sampleCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -135,16 +149,16 @@ export interface RegionalBaseline extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'RegionalBaseline';
-  primaryKeyApiName: 'baselineId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: RegionalBaseline.ObjectSet;
     props: RegionalBaseline.Props;
     linksType: RegionalBaseline.Links;
     strictProps: RegionalBaseline.StrictProps;
-    requiredProps: 'baselineId';
+    requiredProps: 'entityId';
     apiName: 'RegionalBaseline';
-    description: 'An aggregate statistical baseline derived from regional data used to contextualize individual EMF observations without making individual health claims.';
+    description: 'Aggregate regional reference data used for contextual comparison of exposure observations.';
     displayName: 'Regional Baseline';
     icon: {
       type: 'blueprint';
@@ -153,30 +167,36 @@ export interface RegionalBaseline extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      observations: $ObjectMetadata.Link<EmfExposureObservation, false>;
+      baseline: $ObjectMetadata.Link<EmfExposureObservation, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'baselineId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AsOfTimestamp'
+       *   display name: 'BaselineFieldStrength'
        */
-      asOfTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      baselineFieldStrength: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BaselineId'
+       *   display name: 'CanonicalTargetId'
        */
-      baselineId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ComputedAt'
+       */
+      computedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,6 +212,12 @@ export interface RegionalBaseline extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -204,15 +230,9 @@ export interface RegionalBaseline extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MeanFieldStrength'
+       *   display name: 'OntologyVerificationState'
        */
-      meanFieldStrength: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ObservationId'
-       */
-      observationId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,15 +242,21 @@ export interface RegionalBaseline extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SampleCount'
+       *   display name: 'RegionName'
        */
-      sampleCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      regionName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StdDeviation'
+       *   display name: 'RepositoryAnchorId'
        */
-      stdDeviation: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SampleCount'
+       */
+      sampleCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,7 +272,7 @@ export interface RegionalBaseline extends $ObjectTypeDefinition {
     };
     rid: 'ri.RegionalBaseline';
     status: 'ACTIVE';
-    titleProperty: 'baselineId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +282,7 @@ export const RegionalBaseline = {
   type: 'object',
   apiName: 'RegionalBaseline',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'baselineId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.RegionalBaseline',

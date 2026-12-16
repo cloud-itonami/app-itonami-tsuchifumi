@@ -17,24 +17,39 @@ import type {
 
 export namespace RiskHypothesis {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'confidenceLevel'
     | 'createdAt'
     | 'egressPermitted'
-    | 'evidenceLevel'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'hypothesisId'
     | 'hypothesisStatement'
-    | 'isFalsifiable'
-    | 'proposedTest'
-    | 'reviewTimestamp'
+    | 'isReviewed'
+    | 'ontologyVerificationState'
+    | 'proposedAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly hypothesis: EmfExposureObservation.ObjectSet;
+    readonly evidenceObservations: EmfExposureObservation.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConfidenceLevel'
+     */
+    readonly confidenceLevel: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -50,9 +65,9 @@ export namespace RiskHypothesis {
     /**
      *   property status: active
      *
-     *   display name: 'EvidenceLevel'
+     *   display name: 'EntityId'
      */
-    readonly evidenceLevel: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -70,7 +85,7 @@ export namespace RiskHypothesis {
      *
      *   display name: 'HypothesisId'
      */
-    readonly hypothesisId: $PropType['string'];
+    readonly hypothesisId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +95,27 @@ export namespace RiskHypothesis {
     /**
      *   property status: active
      *
-     *   display name: 'IsFalsifiable'
+     *   display name: 'IsReviewed'
      */
-    readonly isFalsifiable: $PropType['boolean'] | undefined;
+    readonly isReviewed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposedTest'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly proposedTest: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewTimestamp'
+     *   display name: 'ProposedAt'
      */
-    readonly reviewTimestamp: $PropType['timestamp'] | undefined;
+    readonly proposedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +149,16 @@ export interface RiskHypothesis extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'RiskHypothesis';
-  primaryKeyApiName: 'hypothesisId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: RiskHypothesis.ObjectSet;
     props: RiskHypothesis.Props;
     linksType: RiskHypothesis.Links;
     strictProps: RiskHypothesis.StrictProps;
-    requiredProps: 'hypothesisId';
+    requiredProps: 'entityId';
     apiName: 'RiskHypothesis';
-    description: 'A contested health claim or risk hypothesis recorded as a testable proposition, never as a diagnosis or product recommendation.';
+    description: 'A contested health claim treated as a testable hypothesis, never as a diagnosis or product recommendation.';
     displayName: 'Risk Hypothesis';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,30 @@ export interface RiskHypothesis extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      hypothesis: $ObjectMetadata.Link<EmfExposureObservation, true>;
+      evidenceObservations: $ObjectMetadata.Link<EmfExposureObservation, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'hypothesisId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConfidenceLevel'
+       */
+      confidenceLevel: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,9 +206,9 @@ export interface RiskHypothesis extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EvidenceLevel'
+       *   display name: 'EntityId'
        */
-      evidenceLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,7 +226,7 @@ export interface RiskHypothesis extends $ObjectTypeDefinition {
        *
        *   display name: 'HypothesisId'
        */
-      hypothesisId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      hypothesisId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +236,27 @@ export interface RiskHypothesis extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsFalsifiable'
+       *   display name: 'IsReviewed'
        */
-      isFalsifiable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isReviewed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposedTest'
+       *   display name: 'OntologyVerificationState'
        */
-      proposedTest: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewTimestamp'
+       *   display name: 'ProposedAt'
        */
-      reviewTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      proposedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +272,7 @@ export interface RiskHypothesis extends $ObjectTypeDefinition {
     };
     rid: 'ri.RiskHypothesis';
     status: 'ACTIVE';
-    titleProperty: 'hypothesisId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +282,7 @@ export const RiskHypothesis = {
   type: 'object',
   apiName: 'RiskHypothesis',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'hypothesisId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.RiskHypothesis',
