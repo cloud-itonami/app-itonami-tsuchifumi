@@ -19,28 +19,36 @@ import type {
 
 export namespace EmfExposureObservation {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
+    | 'frequencyBand'
     | 'governanceStatus'
-    | 'hypothesisId'
-    | 'instrumentModel'
-    | 'isWithinBaseline'
+    | 'isCalibrated'
     | 'measuredFieldStrength'
-    | 'measurementBand'
+    | 'measurementMethod'
     | 'observationId'
-    | 'observationTimestamp'
-    | 'siteId'
+    | 'observedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly baseline: RegionalBaseline.ObjectSet;
-    readonly evidenceObservations: $SingleLinkAccessor<RiskHypothesis>;
-    readonly observations: $SingleLinkAccessor<EarthingAccessSite>;
+    readonly baselineComparisons: RegionalBaseline.ObjectSet;
+    readonly hypothesis: $SingleLinkAccessor<RiskHypothesis>;
+    readonly site: $SingleLinkAccessor<EarthingAccessSite>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,9 +64,21 @@ export namespace EmfExposureObservation {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'FrequencyBand'
+     */
+    readonly frequencyBand: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,21 +88,9 @@ export namespace EmfExposureObservation {
     /**
      *   property status: active
      *
-     *   display name: 'HypothesisId'
+     *   display name: 'IsCalibrated'
      */
-    readonly hypothesisId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'InstrumentModel'
-     */
-    readonly instrumentModel: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'IsWithinBaseline'
-     */
-    readonly isWithinBaseline: $PropType['boolean'] | undefined;
+    readonly isCalibrated: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -92,27 +100,33 @@ export namespace EmfExposureObservation {
     /**
      *   property status: active
      *
-     *   display name: 'MeasurementBand'
+     *   display name: 'MeasurementMethod'
      */
-    readonly measurementBand: $PropType['string'] | undefined;
+    readonly measurementMethod: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ObservationId'
      */
-    readonly observationId: $PropType['string'];
+    readonly observationId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ObservationTimestamp'
+     *   display name: 'ObservedAt'
      */
-    readonly observationTimestamp: $PropType['timestamp'] | undefined;
+    readonly observedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly siteId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,16 +160,16 @@ export interface EmfExposureObservation extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'EmfExposureObservation';
-  primaryKeyApiName: 'observationId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: EmfExposureObservation.ObjectSet;
     props: EmfExposureObservation.Props;
     linksType: EmfExposureObservation.Links;
     strictProps: EmfExposureObservation.StrictProps;
-    requiredProps: 'observationId';
+    requiredProps: 'entityId';
     apiName: 'EmfExposureObservation';
-    description: 'A single measurement record of ambient electromagnetic field intensity at a specific site and time, treated as a hypothesis rather than a diagnosis.';
+    description: 'An append-only ledger entry recording ambient electromagnetic field exposure measurements at a site.';
     displayName: 'EMF Exposure Observation';
     icon: {
       type: 'blueprint';
@@ -164,20 +178,26 @@ export interface EmfExposureObservation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      baseline: $ObjectMetadata.Link<RegionalBaseline, true>;
-      evidenceObservations: $ObjectMetadata.Link<RiskHypothesis, false>;
-      observations: $ObjectMetadata.Link<EarthingAccessSite, false>;
+      baselineComparisons: $ObjectMetadata.Link<RegionalBaseline, true>;
+      hypothesis: $ObjectMetadata.Link<RiskHypothesis, false>;
+      site: $ObjectMetadata.Link<EarthingAccessSite, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'observationId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,9 +213,21 @@ export interface EmfExposureObservation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'FrequencyBand'
+       */
+      frequencyBand: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,21 +237,9 @@ export interface EmfExposureObservation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HypothesisId'
+       *   display name: 'IsCalibrated'
        */
-      hypothesisId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'InstrumentModel'
-       */
-      instrumentModel: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'IsWithinBaseline'
-       */
-      isWithinBaseline: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isCalibrated: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -229,27 +249,33 @@ export interface EmfExposureObservation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MeasurementBand'
+       *   display name: 'MeasurementMethod'
        */
-      measurementBand: $PropertyDef<'string', 'nullable', 'single'>;
+      measurementMethod: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ObservationId'
        */
-      observationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      observationId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ObservationTimestamp'
+       *   display name: 'ObservedAt'
        */
-      observationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      observedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteId'
+       *   display name: 'OntologyVerificationState'
        */
-      siteId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -265,7 +291,7 @@ export interface EmfExposureObservation extends $ObjectTypeDefinition {
     };
     rid: 'ri.EmfExposureObservation';
     status: 'ACTIVE';
-    titleProperty: 'observationId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -275,7 +301,7 @@ export const EmfExposureObservation = {
   type: 'object',
   apiName: 'EmfExposureObservation',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'observationId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.EmfExposureObservation',

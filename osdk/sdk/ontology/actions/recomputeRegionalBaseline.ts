@@ -11,17 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recomputeRegionalBaseline {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    asOfTimestamp: {
-      displayName: 'AsOfTimestamp';
+    baselineFieldStrength: {
+      displayName: 'BaselineFieldStrength';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    computedAt: {
+      displayName: 'ComputedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
-    };
-    baselineId: {
-      displayName: 'BaselineId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -35,6 +41,12 @@ export namespace recomputeRegionalBaseline {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -47,14 +59,8 @@ export namespace recomputeRegionalBaseline {
       nullable: false;
       type: 'string';
     };
-    meanFieldStrength: {
-      displayName: 'MeanFieldStrength';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    observationId: {
-      displayName: 'ObservationId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -65,17 +71,23 @@ export namespace recomputeRegionalBaseline {
       nullable: false;
       type: 'string';
     };
+    regionName: {
+      displayName: 'RegionName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     sampleCount: {
       displayName: 'SampleCount';
       multiplicity: false;
       nullable: true;
       type: 'integer';
-    };
-    stdDeviation: {
-      displayName: 'StdDeviation';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,30 +104,34 @@ export namespace recomputeRegionalBaseline {
   };
 
   /**
-   * Recalculate the aggregate statistical baseline for a region from the latest observation ledger.
+   * Recalculate aggregate baseline field strength and sample count for a region from the observation ledger.
    */
   export interface Params {
-    readonly asOfTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly baselineFieldStrength: ActionParam.PrimitiveType<'double'>;
 
-    readonly baselineId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly computedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly meanFieldStrength: ActionParam.PrimitiveType<'double'>;
-
-    readonly observationId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly regionCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly sampleCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly regionName: ActionParam.PrimitiveType<'string'>;
 
-    readonly stdDeviation: ActionParam.PrimitiveType<'double'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sampleCount?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace recomputeRegionalBaseline {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Recalculate the aggregate statistical baseline for a region from the latest observation ledger.
+     * Recalculate aggregate baseline field strength and sample count for a region from the observation ledger.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recomputeRegionalBaseline.Params,
@@ -140,30 +156,32 @@ export namespace recomputeRegionalBaseline {
 }
 
 /**
- * Recalculate the aggregate statistical baseline for a region from the latest observation ledger.
+ * Recalculate aggregate baseline field strength and sample count for a region from the observation ledger.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [asOfTimestamp]
- * @param {ActionParam.PrimitiveType<"string">} baselineId
+ * @param {ActionParam.PrimitiveType<"double">} baselineFieldStrength
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [computedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} meanFieldStrength
- * @param {ActionParam.PrimitiveType<"string">} [observationId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} regionCode
+ * @param {ActionParam.PrimitiveType<"string">} regionName
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"integer">} [sampleCount]
- * @param {ActionParam.PrimitiveType<"double">} stdDeviation
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recomputeRegionalBaseline extends ActionDefinition<recomputeRegionalBaseline.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recomputeRegionalBaseline';
-    description: 'Recalculate the aggregate statistical baseline for a region from the latest observation ledger.';
+    description: 'Recalculate aggregate baseline field strength and sample count for a region from the observation ledger.';
     displayName: 'Recompute Regional Baseline';
     modifiedEntities: {
       RegionalBaseline: {

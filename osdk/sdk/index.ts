@@ -13,6 +13,8 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   EarthingAccessSite,
   EmfExposureObservation,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   PublicSpaceReliefRecord,
   RegionalBaseline,
   RiskHypothesis,

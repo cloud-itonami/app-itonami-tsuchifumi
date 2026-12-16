@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace runSystemDynamicsSimulation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,6 +28,12 @@ export namespace runSystemDynamicsSimulation {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -41,14 +53,8 @@ export namespace runSystemDynamicsSimulation {
       nullable: false;
       type: 'string';
     };
-    isCalibrated: {
-      displayName: 'IsCalibrated';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    lastSimulationRun: {
-      displayName: 'LastSimulationRun';
+    lastRunAt: {
+      displayName: 'LastRunAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
@@ -59,10 +65,22 @@ export namespace runSystemDynamicsSimulation {
       nullable: false;
       type: 'string';
     };
-    modelName: {
-      displayName: 'ModelName';
+    modelVersion: {
+      displayName: 'ModelVersion';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     simulationHorizonDays: {
@@ -86,12 +104,16 @@ export namespace runSystemDynamicsSimulation {
   };
 
   /**
-   * Execute a simulation run of the system dynamics model over the configured time horizon.
+   * Execute a system-dynamics simulation run and update the lastRunAt timestamp.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
@@ -99,13 +121,15 @@ export namespace runSystemDynamicsSimulation {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isCalibrated: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly lastSimulationRun?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastRunAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly modelId: ActionParam.PrimitiveType<'string'>;
 
-    readonly modelName: ActionParam.PrimitiveType<'string'>;
+    readonly modelVersion: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly simulationHorizonDays?: ActionParam.PrimitiveType<'integer'> | null;
 
@@ -117,7 +141,7 @@ export namespace runSystemDynamicsSimulation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Execute a simulation run of the system dynamics model over the configured time horizon.
+     * Execute a system-dynamics simulation run and update the lastRunAt timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: runSystemDynamicsSimulation.Params,
@@ -132,21 +156,24 @@ export namespace runSystemDynamicsSimulation {
 }
 
 /**
- * Execute a simulation run of the system dynamics model over the configured time horizon.
+ * Execute a system-dynamics simulation run and update the lastRunAt timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"integer">} feedbackLoopCount
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isCalibrated
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastSimulationRun]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastRunAt]
  * @param {ActionParam.PrimitiveType<"string">} modelId
- * @param {ActionParam.PrimitiveType<"string">} modelName
+ * @param {ActionParam.PrimitiveType<"string">} modelVersion
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"integer">} [simulationHorizonDays]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +181,7 @@ export namespace runSystemDynamicsSimulation {
 export interface runSystemDynamicsSimulation extends ActionDefinition<runSystemDynamicsSimulation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'runSystemDynamicsSimulation';
-    description: 'Execute a simulation run of the system dynamics model over the configured time horizon.';
+    description: 'Execute a system-dynamics simulation run and update the lastRunAt timestamp.';
     displayName: 'Run System Dynamics Simulation';
     modifiedEntities: {
       SystemDynamicsModel: {

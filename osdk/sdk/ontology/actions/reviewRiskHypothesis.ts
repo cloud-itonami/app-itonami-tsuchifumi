@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace reviewRiskHypothesis {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    confidenceLevel: {
+      displayName: 'ConfidenceLevel';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -23,8 +35,8 @@ export namespace reviewRiskHypothesis {
       nullable: false;
       type: 'boolean';
     };
-    evidenceLevel: {
-      displayName: 'EvidenceLevel';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -53,23 +65,29 @@ export namespace reviewRiskHypothesis {
       nullable: false;
       type: 'string';
     };
-    isFalsifiable: {
-      displayName: 'IsFalsifiable';
+    isReviewed: {
+      displayName: 'IsReviewed';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
-    proposedTest: {
-      displayName: 'ProposedTest';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    reviewTimestamp: {
-      displayName: 'ReviewTimestamp';
+    proposedAt: {
+      displayName: 'ProposedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,14 +104,18 @@ export namespace reviewRiskHypothesis {
   };
 
   /**
-   * Update the evidence level and review timestamp for a contested health claim hypothesis.
+   * Mark a contested health-claim hypothesis as reviewed with updated confidence assessment.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly confidenceLevel: ActionParam.PrimitiveType<'double'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly evidenceLevel: ActionParam.PrimitiveType<'string'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
@@ -103,11 +125,13 @@ export namespace reviewRiskHypothesis {
 
     readonly hypothesisStatement: ActionParam.PrimitiveType<'string'>;
 
-    readonly isFalsifiable: ActionParam.PrimitiveType<'boolean'>;
+    readonly isReviewed?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly proposedTest?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly reviewTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly proposedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace reviewRiskHypothesis {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Update the evidence level and review timestamp for a contested health claim hypothesis.
+     * Mark a contested health-claim hypothesis as reviewed with updated confidence assessment.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: reviewRiskHypothesis.Params,
@@ -132,29 +156,32 @@ export namespace reviewRiskHypothesis {
 }
 
 /**
- * Update the evidence level and review timestamp for a contested health claim hypothesis.
+ * Mark a contested health-claim hypothesis as reviewed with updated confidence assessment.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} confidenceLevel
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} evidenceLevel
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} hypothesisId
  * @param {ActionParam.PrimitiveType<"string">} hypothesisStatement
- * @param {ActionParam.PrimitiveType<"boolean">} isFalsifiable
- * @param {ActionParam.PrimitiveType<"string">} [proposedTest]
- * @param {ActionParam.PrimitiveType<"timestamp">} [reviewTimestamp]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isReviewed]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [proposedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface reviewRiskHypothesis extends ActionDefinition<reviewRiskHypothesis.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'reviewRiskHypothesis';
-    description: 'Update the evidence level and review timestamp for a contested health claim hypothesis.';
+    description: 'Mark a contested health-claim hypothesis as reviewed with updated confidence assessment.';
     displayName: 'Review Risk Hypothesis';
     modifiedEntities: {
       RiskHypothesis: {
